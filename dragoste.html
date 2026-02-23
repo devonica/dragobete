@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragobete - Matei & Alexia</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+      text-align: center;
+      transition: background 0.6s ease;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 42px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      display: inline-block;
+      width: 280px;
+      vertical-align: top;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 14px;
+      background: #ff4d88;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6005c;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    footer {
+      margin: 40px 0;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 MUZICA -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="melodie.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>💕 Dragobete – Matei & Alexia 💕</h1>
+  <p>Te iubesc multe de tot iubita mea Alexia si imi doresc sa facem lucrul asta impreuna 💕.</p>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Butonul Puiului ❤️</h2>
+      <p>Apasa si vezi cat de mult creste iubirea pentru mine</p>
+      <button onclick="increaseLove()">Apasa</button>
+      <p id="loveLevel">Nivel iubire: 0</p>
+    </div>
+
+    <div class="card">
+      <h2>Scrisoare Secreta 💌</h2>
+      <button onclick="toggleLetter()">Deschide scrisoarea</button>
+      <p id="letter" class="hidden">
+        "Heii iubita mea Alexiaaa, vreau sa iti spun ca te iubesccc enorm de mult si nu o sa renunt in viata mea la tine puisor dragut!!" 💞
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Schimba atmosfera ✨</h2>
+      <button onclick="changeBg('#ffd6e7')">Romantic</button>
+      <button onclick="changeBg('#d9c2ff')">Magic</button>
+      <button onclick="changeBg('#cceeff')">Calm</button>
+    </div>
+
+  </div>
+
+  <footer>
+    Facut din partea iubitului tau Matei. Te iubesccc mulltt ❤️.
+  </footer>
+
+  <script>
+    let love = 0;
+    const music = document.getElementById("bgMusic");
+
+    // 🔥 Incearca autoplay la incarcare
+    window.addEventListener("load", function () {
+      music.play().catch(() => {
+        console.log("Autoplay blocat, va porni la primul click.");
+      });
+    });
+
+    // 🔥 Daca e blocat, porneste la primul click oriunde
+    document.addEventListener("click", function () {
+      music.play();
+    }, { once: true });
+
+    function increaseLove() {
+      love++;
+      document.getElementById("loveLevel").innerText = "Nivel iubire: " + love;
+    }
+
+    function toggleLetter() {
+      const letter = document.getElementById("letter");
+      letter.classList.toggle("hidden");
+    }
+
+    function changeBg(color) {
+      document.body.style.background = color;
+    }
+  </script>
+
+</body>
+</html>
